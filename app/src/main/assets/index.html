@@ -29,7 +29,13 @@
 <nav class="bottom"><button data-nav="homePage" class="active"><b>⌂</b>Home</button><button data-nav="shortsPage"><b>▶</b>Shorts</button><button data-nav="createPage"><b>＋</b>Create</button><button data-nav="socialPage"><b>♡</b>Community</button><button data-nav="profilePage"><b>◉</b>Profile</button></nav></div>
 <input id="mediaPicker" type="file" accept="video/*,image/*" class="hidden">
 <div id="modal" class="modal"><div class="sheet"><button id="closeModal" class="close">×</button><div id="modalContent"></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
 <script>
+const vidozaSupabase = window.supabase && window.supabase.createClient
+  ? window.supabase.createClient(window.VIDOZA_SUPABASE_URL, window.VIDOZA_SUPABASE_ANON_KEY)
+  : null;
+window.vidozaSupabase = vidozaSupabase;
 const $=id=>document.getElementById(id);let currentName=localStorage.getItem('vidozaName')||'Vidoza User',posts=[],db=null,feedMode='all',shortIndex=0;
 function toast(s){const n=document.createElement('div');n.textContent=s;n.style='position:fixed;z-index:3000;bottom:90px;left:50%;transform:translateX(-50%);background:#fff;color:#111;padding:11px 16px;border-radius:20px;font-weight:bold';document.body.appendChild(n);setTimeout(()=>n.remove(),1800)}
 function safe(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}

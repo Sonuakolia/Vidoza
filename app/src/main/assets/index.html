@@ -1,145 +1,70 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>Vidoza Core</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#101014"><title>Vidoza</title>
 <style>
-:root{--pink:#e91e4d;--bg:#fff;--ink:#111;--muted:#777;--soft:#f4f4f6;--line:#ececec;--safe:env(safe-area-inset-bottom)}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
-button,input,textarea{font:inherit}
-button{cursor:pointer}
-.hidden{display:none!important}
-#app{min-height:100vh;padding-bottom:calc(72px + var(--safe))}
-.top{height:72px;display:flex;align-items:center;padding:0 16px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:100;background:#fff}
-.brand{display:flex;align-items:center;gap:10px;font-size:28px;font-weight:900}
-.mark{width:46px;height:46px;border-radius:13px;background:var(--pink);color:#fff;display:grid;place-items:center;font-size:21px}
-.spacer{flex:1}.iconBtn{border:0;background:#fff;width:42px;height:42px;font-size:23px}
-.page{display:none;min-height:calc(100vh - 144px)}.page.active{display:block}
-.section{padding:18px}.title{font-size:28px;font-weight:900;margin:0 0 10px}.muted{color:var(--muted)}
-.tabs,.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 14px}.tabs button,.chips button{border:0;border-radius:22px;padding:10px 15px;background:var(--soft);white-space:nowrap;font-weight:800}.tabs button.active,.chips button.active{background:#111;color:#fff}
-.empty{padding:80px 24px;text-align:center;color:#777;font-size:18px}
-.bottom{position:fixed;left:0;right:0;bottom:0;height:calc(72px + var(--safe));padding-bottom:var(--safe);display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid var(--line);z-index:200}
-.bottom button{border:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px}.bottom b{font-size:24px}.bottom button.active{color:var(--pink);font-weight:900}
-.createGrid{display:grid;gap:12px;padding:18px}.createGrid button{height:64px;border:0;border-radius:16px;background:var(--soft);text-align:left;padding:0 18px;font-size:18px;font-weight:900}
-.socialComposer{padding:14px}.socialComposer textarea{width:100%;border:1px solid #ddd;border-radius:14px;padding:14px;resize:none}.primary{border:0;background:var(--pink);color:#fff;border-radius:14px;height:50px;font-weight:900}
-.profileHero{padding:20px}.avatar{width:88px;height:88px;border-radius:50%;background:#ddd;display:grid;place-items:center;font-size:34px;font-weight:900}.profileRow{display:flex;align-items:center;gap:16px}.profileActions{display:flex;gap:8px;margin-top:16px}.profileActions button{border:0;border-radius:18px;padding:10px 14px;font-weight:800;background:var(--soft)}.profileActions .primary{height:auto;background:var(--pink)}
-.modal{position:fixed;inset:0;background:#0008;z-index:1000;display:none;align-items:flex-end}.sheet{width:100%;background:#fff;border-radius:22px 22px 0 0;padding:18px;max-height:85vh;overflow:auto}.close{float:right;border:0;background:var(--soft);width:38px;height:38px;border-radius:50%;font-size:22px}
-.login{position:fixed;inset:0;z-index:2000;background:linear-gradient(160deg,rgba(255,153,51,.18),#fff 45%,rgba(19,136,8,.14));display:grid;place-items:center;padding:22px}.loginCard{width:min(92vw,420px);background:#ffffffea;border-radius:24px;padding:24px;box-shadow:0 20px 60px #0002;text-align:center}.loginCard input{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;margin-top:12px}.loginCard button{width:100%;height:50px;border:0;border-radius:14px;background:var(--pink);color:#fff;font-weight:900;margin-top:14px}
+:root{--pink:#ff315c;--bg:#101014;--panel:#19191f;--ink:#f8f8fa;--muted:#a3a3ad;--line:#2b2b33;--safe:env(safe-area-inset-bottom)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}.hidden{display:none!important}
+#app{min-height:100vh;padding-bottom:calc(72px + var(--safe))}.top{height:64px;display:flex;align-items:center;padding:0 16px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:100;background:#101014}.brand{display:flex;align-items:center;gap:9px;font-size:25px;font-weight:900;letter-spacing:-1px}.mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#ff315c,#ff8b45);display:grid;place-items:center;color:#fff;font-size:18px}.spacer{flex:1}.iconBtn{border:0;background:transparent;width:42px;height:42px;font-size:23px}
+.page{display:none;min-height:calc(100vh - 140px)}.page.active{display:block}.section{padding:18px}.title{font-size:27px;font-weight:900;margin:0 0 12px}.muted{color:var(--muted)}.tabs,.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 14px}.tabs button,.chips button{border:1px solid var(--line);border-radius:22px;padding:9px 15px;background:var(--panel);white-space:nowrap;font-weight:800}.tabs button.active,.chips button.active{background:var(--pink);border-color:var(--pink);color:#fff}
+.bottom{position:fixed;left:0;right:0;bottom:0;height:calc(70px + var(--safe));padding-bottom:var(--safe);display:grid;grid-template-columns:repeat(5,1fr);background:#141419;border-top:1px solid var(--line);z-index:200}.bottom button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;color:var(--muted)}.bottom b{font-size:23px}.bottom button.active{color:var(--pink);font-weight:900}
+.feed{max-width:650px;margin:auto;padding:8px 12px 24px}.post{background:var(--panel);border:1px solid var(--line);border-radius:18px;margin:12px 0;overflow:hidden}.postHead{display:flex;align-items:center;gap:10px;padding:13px}.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#ff315c,#ff9c46);display:grid;place-items:center;font-weight:900}.postMedia{width:100%;max-height:560px;object-fit:contain;background:#050507;display:block}.postCaption{padding:0 14px 10px;line-height:1.45}.actions{display:flex;gap:6px;padding:8px 10px 12px}.actions button{background:transparent;border:0;padding:7px 9px;font-size:14px}.actions button.liked{color:var(--pink)}.empty{padding:60px 24px;text-align:center;color:var(--muted);line-height:1.6}
+.createGrid{display:grid;gap:12px;padding:18px}.createGrid button{height:64px;border:1px solid var(--line);border-radius:16px;background:var(--panel);text-align:left;padding:0 18px;font-size:17px;font-weight:900}.primary{border:0;background:var(--pink);color:#fff;border-radius:14px;height:48px;font-weight:900;padding:0 18px}.socialComposer{padding:14px;max-width:650px;margin:auto}.socialComposer textarea,.field{width:100%;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:14px;padding:14px;resize:vertical}.profileHero{padding:22px;max-width:700px;margin:auto}.profileRow{display:flex;align-items:center;gap:14px}.profileHero .avatar{width:76px;height:76px;font-size:28px}.profileActions{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}.profileActions button{border:1px solid var(--line);border-radius:18px;padding:10px 14px;font-weight:800;background:var(--panel)}.shortsWrap{height:calc(100dvh - 134px);max-width:620px;margin:auto;display:flex;flex-direction:column;justify-content:center;padding:8px 12px}.shortCard{position:relative;height:100%;max-height:760px;border-radius:20px;overflow:hidden;background:#050507}.shortCard video{width:100%;height:100%;object-fit:contain}.shortInfo{position:absolute;bottom:12px;left:14px;right:65px;text-shadow:0 1px 4px #000}.shortActions{position:absolute;right:10px;bottom:20px;display:grid;gap:14px}.shortActions button{background:#17171bcc;border:0;border-radius:50%;width:44px;height:44px;font-size:18px}.modal{position:fixed;inset:0;background:#000b;z-index:1000;display:none;align-items:flex-end}.sheet{width:100%;background:#1b1b22;border:1px solid var(--line);border-radius:22px 22px 0 0;padding:18px;max-height:85vh;overflow:auto}.close{float:right;border:0;background:#303039;width:38px;height:38px;border-radius:50%;font-size:22px}.login{position:fixed;inset:0;z-index:2000;background:radial-gradient(circle at top,#52202e,#101014 58%);display:grid;place-items:center;padding:22px}.loginCard{width:min(92vw,420px);background:#1b1b22;border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:0 20px 60px #0008;text-align:center}.loginCard input{width:100%;padding:14px;border:1px solid var(--line);background:#111;color:#fff;border-radius:12px;margin-top:14px}.loginCard button{width:100%;height:50px;border:0;border-radius:14px;background:var(--pink);color:#fff;font-weight:900;margin-top:14px}
+@media(min-width:900px){#app{padding-bottom:0}.top,.bottom{display:none}.desktopSide{display:flex!important;position:fixed;left:0;top:0;bottom:0;width:220px;border-right:1px solid var(--line);background:#141419;z-index:300;flex-direction:column;padding:24px 14px}.desktopSide .brand{margin:0 8px 24px}.desktopSide button{height:52px;border:0;background:transparent;border-radius:10px;text-align:left;padding:0 12px;font-size:16px}.desktopSide button.active{background:#29232a;color:var(--pink);font-weight:900}main{margin-left:220px}.page{min-height:100vh}}
 .desktopSide{display:none}
-@media(min-width:980px){
- #app{padding-bottom:0}.top,.bottom{display:none}.desktopSide{display:flex;position:fixed;left:0;top:0;bottom:0;width:240px;border-right:1px solid var(--line);background:#fff;z-index:300;flex-direction:column;padding:26px 16px}.desktopSide .brand{margin:0 8px 24px;font-size:24px}.desktopSide button{height:54px;border:0;background:#fff;border-radius:10px;text-align:left;padding:0 10px;font-size:16px;display:flex;align-items:center;gap:14px}.desktopSide button:hover{background:#f6f6f6}.desktopSide button.active{font-weight:900}.desktopSide .grow{flex:1}
- main{margin-left:240px}.page{min-height:100vh}.section{max-width:950px;margin:auto}.tabs,.chips{max-width:950px;margin:auto}.empty{max-width:950px;margin:auto}
-}
-</style>
-</head>
+</style></head>
 <body>
-<div id="login" class="login">
- <div class="loginCard">
-  <div class="brand" style="justify-content:center"><span class="mark">V▶</span>Vidoza</div>
-  <h1>Welcome to Vidoza</h1>
-  <div class="muted">Bharat ka Apna Video Platform 🇮🇳</div>
-  <input id="nameInput" placeholder="Your name" value="Vidoza User">
-  <button id="enterBtn">Enter Vidoza</button>
- </div>
-</div>
-
+<div id="login" class="login"><div class="loginCard"><div class="brand" style="justify-content:center"><span class="mark">V▶</span>Vidoza</div><h1>Welcome to Vidoza</h1><p class="muted">Create. Share. Discover.</p><input id="nameInput" placeholder="Your name" value="Vidoza User"><button id="enterBtn">Enter Vidoza</button><p class="muted" style="font-size:12px">Local preview account · No password needed</p></div></div>
 <div id="app" class="hidden">
- <aside class="desktopSide">
-  <div class="brand"><span class="mark">V▶</span>Vidoza</div>
-  <button data-nav="homePage">⌂ Home</button>
-  <button data-nav="shortsPage">♫ Shorts</button>
-  <button data-nav="createPage">＋ Create</button>
-  <button data-nav="socialPage">♡ Social</button>
-  <button data-nav="profilePage">◉ Profile</button>
-  <div class="grow"></div>
-  <button id="desktopSettings">⚙ Settings</button>
- </aside>
-
- <header class="top">
-  <div class="brand"><span class="mark">V▶</span>Vidoza</div><div class="spacer"></div>
-  <button id="notifyBtn" class="iconBtn">◇</button>
-  <button id="searchBtn" class="iconBtn">⌕</button>
-  <button id="settingsBtn" class="iconBtn">⚙</button>
- </header>
-
- <main>
-  <section id="homePage" class="page active">
-   <div class="tabs"><button class="active" data-home="forYou">For You</button><button data-home="following">Following</button></div>
-   <div class="chips"><button class="active">All</button><button>Music</button><button>News</button><button>Gaming</button><button>Learning</button></div>
-   <div class="empty">Home ready. Video feed will be connected in the next step.</div>
-  </section>
-
-  <section id="shortsPage" class="page">
-   <div class="section"><div class="title">Shorts</div></div>
-   <div class="empty">Shorts ready. Upload/play system comes next.</div>
-  </section>
-
-  <section id="createPage" class="page">
-   <div class="section"><div class="title">Create</div></div>
-   <div class="createGrid">
-    <button id="longBtn">🎬 Long Video</button>
-    <button id="shortBtn">⚡ Short / Reel</button>
-    <button id="photoBtn">🖼 Photo Post</button>
-    <button id="liveBtn">🔴 Go Live</button>
-   </div>
-  </section>
-
-  <section id="socialPage" class="page">
-   <div class="section"><div class="title">Social</div></div>
-   <div class="socialComposer"><textarea id="postText" rows="3" placeholder="Share something..."></textarea><button id="postBtn" class="primary" style="width:100%;margin-top:10px">Post</button></div>
-   <div id="socialFeed" class="empty">No social posts yet.</div>
-  </section>
-
-  <section id="profilePage" class="page">
-   <div class="profileHero">
-    <div class="profileRow"><div id="avatar" class="avatar">V</div><div><div id="profileName" class="title" style="margin:0">Vidoza User</div><div id="profileHandle" class="muted">@vidozauser</div><div class="muted">Creator on Vidoza</div></div></div>
-    <div class="profileActions"><button id="editProfileBtn" class="primary">Edit Profile</button><button id="shareProfileBtn">↗ Share</button><button id="viewChannelBtn">View Channel</button></div>
-   </div>
-   <div class="tabs"><button class="active">Videos</button><button>Shorts</button><button>Posts</button></div>
-   <div class="empty">Profile ready. Content grid comes after upload engine.</div>
-  </section>
- </main>
-
- <nav class="bottom">
-  <button data-nav="homePage" class="active"><b>⌂</b>Home</button>
-  <button data-nav="shortsPage"><b>♫</b>Shorts</button>
-  <button data-nav="createPage"><b>＋</b>Create</button>
-  <button data-nav="socialPage"><b>♡</b>Social</button>
-  <button data-nav="profilePage"><b>◉</b>Profile</button>
- </nav>
-</div>
-
+<aside class="desktopSide"><div class="brand"><span class="mark">V▶</span>Vidoza</div><button data-nav="homePage">⌂　Home</button><button data-nav="shortsPage">▶　Shorts</button><button data-nav="createPage">＋　Create</button><button data-nav="socialPage">♡　Community</button><button data-nav="profilePage">◉　Profile</button></aside>
+<header class="top"><div class="brand"><span class="mark">V▶</span>Vidoza</div><div class="spacer"></div><button id="searchBtn" class="iconBtn">⌕</button><button id="notifyBtn" class="iconBtn">♧</button></header>
+<main>
+<section id="homePage" class="page active"><div class="tabs"><button class="active" data-feed="all">For You</button><button data-feed="following">Following</button></div><div id="homeFeed" class="feed"></div></section>
+<section id="shortsPage" class="page"><div class="section"><div class="title">Shorts</div></div><div id="shortsFeed" class="shortsWrap"></div></section>
+<section id="createPage" class="page"><div class="section"><div class="title">Create</div><p class="muted">Share a video or photo from your device.</p></div><div class="createGrid"><button id="videoBtn">🎬　Upload Video</button><button id="shortBtn">⚡　Create Short / Reel</button><button id="photoBtn">🖼　Photo Post</button><button id="textBtn">✍️　Write a Post</button></div></section>
+<section id="socialPage" class="page"><div class="section"><div class="title">Community</div></div><div class="socialComposer"><textarea id="postText" rows="3" placeholder="What's happening?"></textarea><button id="postBtn" class="primary" style="width:100%;margin-top:10px">Share Post</button></div><div id="socialFeed" class="feed"></div></section>
+<section id="profilePage" class="page"><div class="profileHero"><div class="profileRow"><div id="avatar" class="avatar">V</div><div><div id="profileName" class="title" style="margin:0">Vidoza User</div><div id="profileHandle" class="muted">@vidozauser</div><div class="muted">Creator on Vidoza</div></div></div><div class="profileActions"><button id="editProfileBtn" class="primary">Edit Profile</button><button id="shareProfileBtn">↗ Share</button></div><p class="muted" id="profileStats"></p></div><div id="profileFeed" class="feed"></div></section>
+</main>
+<nav class="bottom"><button data-nav="homePage" class="active"><b>⌂</b>Home</button><button data-nav="shortsPage"><b>▶</b>Shorts</button><button data-nav="createPage"><b>＋</b>Create</button><button data-nav="socialPage"><b>♡</b>Community</button><button data-nav="profilePage"><b>◉</b>Profile</button></nav></div>
+<input id="mediaPicker" type="file" accept="video/*,image/*" class="hidden">
 <div id="modal" class="modal"><div class="sheet"><button id="closeModal" class="close">×</button><div id="modalContent"></div></div></div>
-
 <script>
-const $=id=>document.getElementById(id);
-let currentName=localStorage.getItem('vidozaCoreName')||'Vidoza User';
-function toast(t){const d=document.createElement('div');d.textContent=t;d.style='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 14px;border-radius:20px;z-index:3000;font-size:13px';document.body.appendChild(d);setTimeout(()=>d.remove(),1500)}
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===id));window.scrollTo(0,0)}
-function openModal(h){$('modalContent').innerHTML=h;$('modal').style.display='flex'}
-function closeModal(){$('modal').style.display='none';$('modalContent').innerHTML=''}
-function updateProfile(){ $('profileName').textContent=currentName; $('profileHandle').textContent='@'+currentName.toLowerCase().replace(/\s+/g,''); $('avatar').textContent=(currentName[0]||'V').toUpperCase() }
+const $=id=>document.getElementById(id);let currentName=localStorage.getItem('vidozaName')||'Vidoza User',posts=[],db=null,feedMode='all',shortIndex=0;
+function toast(s){const n=document.createElement('div');n.textContent=s;n.style='position:fixed;z-index:3000;bottom:90px;left:50%;transform:translateX(-50%);background:#fff;color:#111;padding:11px 16px;border-radius:20px;font-weight:bold';document.body.appendChild(n);setTimeout(()=>n.remove(),1800)}
+function safe(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openModal(h){$('modalContent').innerHTML=h;$('modal').style.display='flex'}function closeModal(){$('modal').style.display='none';$('modalContent').innerHTML=''}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===id));if(id==='shortsPage')renderShorts();window.scrollTo(0,0)}
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open('VidozaLocal',1);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains('posts'))d.createObjectStore('posts',{keyPath:'id'})};req.onsuccess=()=>{db=req.result;resolve(db)};req.onerror=()=>reject(req.error)})}
+function allPosts(){return new Promise((resolve,reject)=>{const r=db.transaction('posts').objectStore('posts').getAll();r.onsuccess=()=>resolve(r.result.sort((a,b)=>b.created-a.created));r.onerror=()=>reject(r.error)})}
+function savePost(p){return new Promise((resolve,reject)=>{const t=db.transaction('posts','readwrite');t.objectStore('posts').put(p);t.oncomplete=resolve;t.onerror=()=>reject(t.error)})}
+function updatePost(p){return savePost(p).then(refresh)}
+function mediaMarkup(p){return p.kind==='video'?'<video class="postMedia" controls playsinline preload="metadata" src="'+URL.createObjectURL(p.blob)+'"></video>':'<img class="postMedia" src="'+URL.createObjectURL(p.blob)+'">'}
+function postCard(p){return '<article class="post"><div class="postHead"><div class="avatar">'+safe((p.author||'V')[0].toUpperCase())+'</div><div><b>'+safe(p.author)+'</b><div class="muted" style="font-size:12px">'+new Date(p.created).toLocaleString()+'</div></div></div>'+mediaMarkup(p)+'<div class="postCaption">'+safe(p.caption)+'</div><div class="actions"><button data-like="'+p.id+'" class="'+(p.liked?'liked':'')+'">♥ '+(p.likes||0)+'</button><button data-comment="'+p.id+'">💬 '+(p.comments||[]).length+'</button><button data-share="'+p.id+'">↗ Share</button><button data-save="'+p.id+'">'+(p.saved?'🔖 Saved':'♧ Save')+'</button></div></article>'}
+function renderList(id,list){$(id).innerHTML=list.length?list.map(postCard).join(''):'<div class="empty">Nothing here yet.<br>Be the first to share something on Vidoza!</div>'}
+async function refresh(){posts=await allPosts();renderList('homeFeed',feedMode==='following'?posts.filter(p=>p.author===currentName):posts);renderList('socialFeed',posts.filter(p=>p.kind==='text'));renderList('profileFeed',posts.filter(p=>p.author===currentName));$('profileStats').textContent=posts.filter(p=>p.author===currentName).length+' posts · '+posts.filter(p=>p.author===currentName&&p.kind==='video').length+' videos'}
+async function renderShorts(){const shorts=posts.filter(p=>p.kind==='video');if(!shorts.length){$('shortsFeed').innerHTML='<div class="empty">No Shorts yet.<br>Upload a vertical video to start your Shorts feed.</div>';return}shortIndex=Math.max(0,Math.min(shortIndex,shorts.length-1));const p=shorts[shortIndex];$('shortsFeed').innerHTML='<div class="shortCard"><video controls playsinline loop autoplay src="'+URL.createObjectURL(p.blob)+'"></video><div class="shortInfo"><b>'+safe(p.author)+'</b><p>'+safe(p.caption)+'</p><small>'+ (shortIndex+1)+' / '+shorts.length+'</small></div><div class="shortActions"><button data-like="'+p.id+'">♥</button><button data-comment="'+p.id+'">💬</button><button data-share="'+p.id+'">↗</button><button id="nextShort">↓</button></div></div>';$('nextShort').onclick=()=>{shortIndex=(shortIndex+1)%shorts.length;renderShorts()}}
+async function handleAction(e){const b=e.target.closest('button');if(!b)return;const id=b.dataset.like||b.dataset.comment||b.dataset.share||b.dataset.save;if(!id)return;const p=posts.find(x=>x.id===id);if(!p)return;if(b.dataset.like){p.liked=!p.liked;p.likes=Math.max(0,(p.likes||0)+(p.liked?1:-1));await updatePost(p)}else if(b.dataset.save){p.saved=!p.saved;await updatePost(p)}else if(b.dataset.comment){openModal('<h2>Comments</h2><div id="commentList">'+(p.comments||[]).map(c=>'<p><b>'+safe(c.author)+'</b> '+safe(c.text)+'</p>').join('')+'</div><textarea id="commentInput" class="field" placeholder="Write a comment..." rows="3"></textarea><button id="sendComment" class="primary" style="width:100%;margin-top:10px">Comment</button>');$('sendComment').onclick=async()=>{const t=$('commentInput').value.trim();if(!t)return;p.comments=p.comments||[];p.comments.push({author:currentName,text:t});await updatePost(p);closeModal()}}else if(b.dataset.share){const text='Check out '+p.author+' on Vidoza: '+(p.caption||'A post');if(navigator.share){navigator.share({title:'Vidoza',text}).catch(()=>{})}else if(window.Native&&Native.share){Native.share('Vidoza',text)}else{openModal('<h3>Share Vidoza post</h3><p>'+safe(text)+'</p><button id="copyShare" class="primary">Copy text</button>');$('copyShare').onclick=()=>{navigator.clipboard?.writeText(text);closeModal();toast('Copied')}}}}
+document.addEventListener('click',e=>{handleAction(e);});
+async function addMedia(file,caption,kind){if(!file)return;const p={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),author:currentName,caption:caption||'',kind,blob:file,created:Date.now(),likes:0,comments:[],liked:false,saved:false};await savePost(p);await refresh();toast('Posted on this device');showPage('homePage')}
+function pick(kind){$('mediaPicker').accept=kind==='photo'?'image/*':'video/*';$('mediaPicker').dataset.kind=kind;$('mediaPicker').click()}
+function updateProfile(){$('profileName').textContent=currentName;$('profileHandle').textContent='@'+currentName.toLowerCase().replace(/[^a-z0-9]/g,'');$('avatar').textContent=(currentName[0]||'V').toUpperCase()}
 function wire(){
- $('enterBtn').onclick=()=>{currentName=$('nameInput').value.trim()||'Vidoza User';localStorage.setItem('vidozaCoreName',currentName);localStorage.setItem('vidozaCoreEntered','1');$('login').classList.add('hidden');$('app').classList.remove('hidden');updateProfile()};
- document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>showPage(b.dataset.nav));
- $('notifyBtn').onclick=()=>openModal('<h2>Notifications</h2><p>No new notifications.</p>');
- $('searchBtn').onclick=()=>{const q=prompt('Search Vidoza');if(q!==null)openModal('<h2>Search</h2><p>'+q+'</p>')};
- $('settingsBtn').onclick=$('desktopSettings').onclick=()=>openModal('<h2>Settings</h2><p>Settings panel is ready.</p>');
- $('longBtn').onclick=()=>toast('Long Video upload will be connected next');
- $('shortBtn').onclick=()=>toast('Short upload will be connected next');
- $('photoBtn').onclick=()=>toast('Photo post will be connected after upload engine');
- $('liveBtn').onclick=()=>toast('Live setup will be connected later');
- $('postBtn').onclick=()=>{const t=$('postText').value.trim();if(!t)return toast('Write something first');$('socialFeed').className='section';$('socialFeed').innerHTML='<div style="border-bottom:1px solid #eee;padding:14px 0"><b>'+currentName+'</b><p>'+t.replace(/[<>&]/g,'')+'</p></div>'+$('socialFeed').innerHTML;$('postText').value='';};
- $('editProfileBtn').onclick=()=>openModal('<h2>Edit Profile</h2><input id="editName" value="'+currentName.replace(/"/g,'')+'" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:12px"><button id="saveEdit" class="primary" style="width:100%;margin-top:12px">Save</button>');
- $('modalContent').onclick=e=>{if(e.target.id==='saveEdit'){currentName=$('editName').value.trim()||currentName;localStorage.setItem('vidozaCoreName',currentName);updateProfile();closeModal();toast('Profile updated')}};
- $('shareProfileBtn').onclick=()=>toast('Share option works');
- $('viewChannelBtn').onclick=()=>openModal('<h2>'+currentName+'</h2><p>Your Vidoza channel is ready.</p>');
- $('closeModal').onclick=closeModal;$('modal').onclick=e=>{if(e.target===$('modal'))closeModal()};
+$('enterBtn').onclick=async()=>{currentName=$('nameInput').value.trim()||'Vidoza User';localStorage.setItem('vidozaName',currentName);localStorage.setItem('vidozaEntered','1');$('login').classList.add('hidden');$('app').classList.remove('hidden');updateProfile();await openDB();await refresh()};
+document.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>showPage(b.dataset.nav));
+$('videoBtn').onclick=()=>pick('video');$('shortBtn').onclick=()=>pick('video');$('photoBtn').onclick=()=>pick('photo');$('mediaPicker').onchange=async e=>{const f=e.target.files[0];if(!f)return;const kind=f.type.startsWith('image/')?'photo':'video';openModal('<h2>Add a caption</h2><p class="muted">'+safe(f.name)+'</p><textarea id="captionInput" class="field" rows="3" placeholder="Write a caption..."></textarea><button id="publishMedia" class="primary" style="width:100%;margin-top:12px">Publish</button>');$('publishMedia').onclick=async()=>{const cap=$('captionInput').value.trim();closeModal();await addMedia(f,cap,kind);e.target.value=''}};
+$('textBtn').onclick=()=>showPage('socialPage');
+$('postBtn').onclick=async()=>{const t=$('postText').value.trim();if(!t)return toast('Write something first');await addMedia(new Blob([t],{type:'text/plain'}),t,'text');$('postText').value='';};
+$('editProfileBtn').onclick=()=>openModal('<h2>Edit Profile</h2><input id="editName" class="field" value="'+safe(currentName)+'"><button id="saveEdit" class="primary" style="width:100%;margin-top:12px">Save Profile</button>');
+$('modalContent').onclick=e=>{if(e.target.id==='saveEdit'){currentName=$('editName').value.trim()||currentName;localStorage.setItem('vidozaName',currentName);updateProfile();closeModal();toast('Profile updated')}};
+$('shareProfileBtn').onclick=()=>{const t='Join me on Vidoza!';if(navigator.share)navigator.share({title:'Vidoza',text:t}).catch(()=>{});else toast(t)};
+$('searchBtn').onclick=()=>openModal('<h2>Search Vidoza</h2><input id="searchInput" class="field" placeholder="Search captions or creators"><div id="searchResults"></div>');
+$('modalContent').oninput=e=>{if(e.target.id==='searchInput'){const q=e.target.value.toLowerCase();$('searchResults').innerHTML=posts.filter(p=>(p.caption+' '+p.author).toLowerCase().includes(q)).map(p=>'<p>'+safe(p.author)+' · '+safe(p.caption)+'</p>').join('')}};
+$('notifyBtn').onclick=()=>openModal('<h2>Notifications</h2><p class="muted">You are all caught up.</p>');
+$('closeModal').onclick=closeModal;$('modal').onclick=e=>{if(e.target===$('modal'))closeModal()};
+document.querySelectorAll('[data-feed]').forEach(b=>b.onclick=()=>{feedMode=b.dataset.feed;document.querySelectorAll('[data-feed]').forEach(x=>x.classList.toggle('active',x===b));refresh()});
 }
-wire();updateProfile();
-if(localStorage.getItem('vidozaCoreEntered')==='1'){$('login').classList.add('hidden');$('app').classList.remove('hidden');$('nameInput').value=currentName}
-</script>
-</body>
-</html>
+async function start(){wire();updateProfile();try{await openDB();if(localStorage.getItem('vidozaEntered')==='1'){$('login').classList.add('hidden');$('app').classList.remove('hidden');await refresh()}}catch(e){toast('Local storage unavailable on this device')}}
+start();
+window.appBack=function(){if($('modal').style.display==='flex'){closeModal();return 'handled'}const active=document.querySelector('.page.active');if(active&&active.id!=='homePage'){showPage('homePage');return 'handled'}return 'exit'};
+</script></body></html>
